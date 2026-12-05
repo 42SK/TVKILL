@@ -43,9 +43,9 @@ class UniversalmodeFragment : Fragment() {
         //Check whether the mute-button shall be displayed
         if (PreferenceManager.getDefaultSharedPreferences(activity)
                 .getBoolean("show_mute", false)) {
-            v.findViewById(R.id.mute).visibility = View.VISIBLE
+            v.findViewById<View>(R.id.mute).visibility = View.VISIBLE
         } else {
-            v.findViewById(R.id.mute).visibility = View.GONE
+            v.findViewById<View>(R.id.mute).visibility = View.GONE
         }
     }
 
