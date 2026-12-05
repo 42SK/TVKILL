@@ -155,9 +155,10 @@ class TransmitService : Service() {
         stopForeground(true)
 
         //Dismiss the progress dialog (if present)
-        if (MainActivity.progressDialog != null) {
+        val progressDialog = MainActivity.progressDialog
+        if (progressDialog != null) {
             try {
-                MainActivity.progressDialog.dismiss()
+                progressDialog.dismiss()
             } catch (e: IllegalArgumentException) {
                 //On Android 8.1, the OS apparently sometimes throws this exception due to some internal bug (this is not our fault)
                 e.printStackTrace()
@@ -313,12 +314,13 @@ class TransmitService : Service() {
                     notificationBuilder.setProgress(request.progress.max, request.progress.current, false)
 
                     //Also update the progress dialog (if present)
-                    if (MainActivity.progressDialog != null) {
-                        MainActivity.progressDialog.max = request.progress.max
-                        MainActivity.progressDialog.progress = request.progress.current + 1
+                    val progressDialog = MainActivity.progressDialog
+                    if (progressDialog != null) {
+                        progressDialog.max = request.progress.max
+                        progressDialog.progress = request.progress.current + 1
                         if (verboseInformation)
                             try {
-                                MainActivity.progressDialog.setProgressNumberFormat(BrandContainer.allBrands[request.progress.current].designation.capitalize() + " (%1d/%2d)")
+                                progressDialog.setProgressNumberFormat(BrandContainer.allBrands[request.progress.current].designation.capitalize() + " (%1d/%2d)")
                             } catch (e: ArrayIndexOutOfBoundsException) {
                                 //There is no obvious reason why this exception should occur, but, according to crash reports from Google Play, it does happen.
                                 e.printStackTrace()

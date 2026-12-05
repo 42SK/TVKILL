@@ -14,25 +14,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package com.redirectapps.tvkill;
+package com.redirectapps.tvkill
 
-import android.content.Context;
-import android.hardware.ConsumerIrManager;
+import android.os.Bundle
+import android.preference.PreferenceActivity
 
+class Preferences : PreferenceActivity() {
 
-public class Transmitter {
-
-    int frequency;
-    int[] pattern;
-
-    Transmitter(int frequency, int[] pattern) {
-        this.frequency = frequency;
-        this.pattern = pattern;
-    }
-
-    public void transmit(Context context) {
-        ConsumerIrManager IR = (ConsumerIrManager) context.getSystemService(Context.CONSUMER_IR_SERVICE);
-
-        IR.transmit(frequency, pattern);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        addPreferencesFromResource(R.xml.preferences)
     }
 }
